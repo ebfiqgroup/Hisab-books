@@ -59,6 +59,7 @@ function Dashboard() {
 
   const txnQ = useQuery({
     queryKey: ["transactions", "all", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase.from("transactions").select("id,type,category,amount,occurred_on,note").eq("user_id", uid).order("occurred_on", { ascending: false }).limit(1000);
       if (error) throw error;
@@ -67,6 +68,7 @@ function Dashboard() {
   });
   const debtsQ = useQuery({
     queryKey: ["debts", "active", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase.from("debts").select("id,kind,amount,settled").eq("user_id", uid).eq("settled", false);
       if (error) throw error;
@@ -75,6 +77,7 @@ function Dashboard() {
   });
   const goalsQ = useQuery({
     queryKey: ["goals", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase.from("goals").select("id,label,target,current,color,category").eq("user_id", uid).order("created_at", { ascending: false }).limit(4);
       if (error) throw error;
@@ -83,6 +86,7 @@ function Dashboard() {
   });
   const notesQ = useQuery({
     queryKey: ["notes", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase.from("notes").select("id,body,created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(10);
       if (error) throw error;
@@ -91,6 +95,7 @@ function Dashboard() {
   });
   const tasksQ = useQuery({
     queryKey: ["plan_tasks", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase.from("plan_tasks").select("id,task,due_text,amount_text,priority,done").eq("user_id", uid).order("created_at", { ascending: false });
       if (error) throw error;
@@ -99,6 +104,7 @@ function Dashboard() {
   });
   const budgetsQ = useQuery({
     queryKey: ["budgets", "ai", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase
         .from("budgets")

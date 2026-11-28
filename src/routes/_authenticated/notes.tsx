@@ -64,6 +64,7 @@ function NotesPage() {
 
   const notesQ = useQuery({
     queryKey: ["notes", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase
         .from("notes")

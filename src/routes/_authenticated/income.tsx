@@ -48,6 +48,7 @@ function IncomePage() {
   const [dateTo, setDateTo] = useState("");
   const q = useQuery({
     queryKey: ["transactions", "income", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase.from("transactions").select("id,type,category,amount,occurred_on,note").eq("user_id", uid).eq("type", "income").order("occurred_on", { ascending: false });
       if (error) throw error;

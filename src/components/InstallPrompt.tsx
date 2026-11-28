@@ -8,6 +8,7 @@ const DISMISS_KEY = "amar-hishab-install-dismissed";
 export function InstallPrompt() {
   const { t } = useLanguage();
   const [hidden, setHidden] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -26,6 +27,16 @@ export function InstallPrompt() {
     return () => window.removeEventListener("beforeinstallprompt", handler);
   }, []);
 
+  useEffect(() => {
+    const update = () => setDialogOpen(Boolean(
+      document.querySelector('[role="dialog"], [role="alertdialog"], .fixed.inset-0.z-50'),
+    ));
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, []);
+
   const install = async () => {
     await promptInstall();
     setHidden(true);
@@ -40,7 +51,7 @@ export function InstallPrompt() {
 
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:bottom-4 sm:max-w-sm z-50 bg-white rounded-xl shadow-2xl border border-slate-200 p-3 flex items-center gap-3">
+    <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:bottom-4 sm:max-w-sm z-40 bg-white rounded-xl shadow-2xl border border-slate-200 p-3 flex items-center gap-3">
       <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center">
         <Download className="w-5 h-5" />
       </div>

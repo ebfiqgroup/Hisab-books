@@ -79,6 +79,7 @@ function ReportPage() {
 
   const q = useQuery({
     queryKey: ["transactions", "report", uid, range.from, range.to],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase
         .from("transactions")

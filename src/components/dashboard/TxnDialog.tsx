@@ -10,6 +10,7 @@ import {
   saveCustomCats,
   type CustomCatMap,
   type TxnType,
+  allCatsForType,
 } from "@/lib/finance";
 import { useLanguage } from "@/hooks/useLanguage";
 import { saveTxnOffline } from "@/lib/offline-tx";
@@ -55,7 +56,7 @@ export function TxnDialog({
       } else {
         setType("expense"); setAmount(""); setNote("");
         const m = loadCustomCats();
-        setCategory(m.expense[0] ?? "");
+        setCategory(allCatsForType("expense", m)[0] ?? "");
         setDate(new Date().toISOString().slice(0, 10));
       }
       setCustomMap(loadCustomCats());

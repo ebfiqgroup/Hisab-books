@@ -125,6 +125,7 @@ function BudgetPage() {
 
   const bQ = useQuery({
     queryKey: ["budgets", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase
         .from("budgets")
@@ -139,6 +140,7 @@ function BudgetPage() {
   // Pull all expense transactions to auto-compute spent per budget category
   const txQ = useQuery({
     queryKey: ["transactions", "expense-by-category", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase
         .from("transactions")

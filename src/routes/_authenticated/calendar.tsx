@@ -33,6 +33,7 @@ function CalendarPage() {
 
   const q = useQuery({
     queryKey: ["transactions", "month", uid, startISO],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase.from("transactions").select("id,type,amount,occurred_on,category,note").eq("user_id", uid).gte("occurred_on", startISO).lt("occurred_on", endISO);
       if (error) throw error;

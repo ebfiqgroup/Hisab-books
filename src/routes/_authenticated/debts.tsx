@@ -45,6 +45,7 @@ function DebtsPage() {
 
   const q = useQuery({
     queryKey: ["debts", "all", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase.from("debts").select("id,kind,amount,person,note,due_date,settled,created_at").eq("user_id", uid).order("created_at", { ascending: false });
       if (error) throw error;

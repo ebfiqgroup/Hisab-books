@@ -49,6 +49,7 @@ function ExpensePage() {
   const { forType } = useCustomCategories();
   const q = useQuery({
     queryKey: ["transactions", "expense", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase.from("transactions").select("id,type,category,amount,occurred_on,note").eq("user_id", uid).eq("type", "expense").order("occurred_on", { ascending: false });
       if (error) throw error;

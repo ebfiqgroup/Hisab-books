@@ -103,6 +103,7 @@ function GoalsPage() {
 
   const q = useQuery({
     queryKey: ["goals", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase.from("goals").select("id,label,target,current,start_date,deadline,color,category,status").eq("user_id", uid).order("created_at", { ascending: false });
       if (error) throw error;
@@ -113,6 +114,7 @@ function GoalsPage() {
   // Auto-compute saved amount per goal category from income transactions
   const txAgg = useQuery({
     queryKey: ["transactions", "income-by-category", uid],
+    enabled: Boolean(uid),
     queryFn: async () => {
       const { data, error } = await supabase
         .from("transactions")

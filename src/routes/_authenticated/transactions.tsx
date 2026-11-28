@@ -60,6 +60,7 @@ function TransactionsPage() {
   const txnQ = useInfiniteQuery({
     queryKey: ["transactions", "list", uid, filter, cat, debouncedQ, dateFrom, dateTo],
     initialPageParam: 0,
+    enabled: Boolean(uid),
     queryFn: async ({ pageParam }) => {
       const from = (pageParam as number) * PAGE_SIZE;
       const to = from + PAGE_SIZE - 1;
