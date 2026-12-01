@@ -32,7 +32,9 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
 
   useEffect(() => {
     const onClick = (e: Event) => {
-      if (!ref.current?.contains(e.target as Node)) { setMenuOpen(false); setBellOpen(false); }
+      const target = e.target as Node;
+      const insideProfileMenu = target instanceof Element && Boolean(target.closest("[data-profile-menu]"));
+      if (!ref.current?.contains(target) && !insideProfileMenu) { setMenuOpen(false); setBellOpen(false); }
     };
     document.addEventListener("mousedown", onClick);
     document.addEventListener("touchstart", onClick, { passive: true });
@@ -382,6 +384,7 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
           <>
             <div className="lg:hidden fixed inset-0 z-[55]" onMouseDown={() => setMenuOpen(false)} onTouchStart={() => setMenuOpen(false)} aria-hidden="true" />
             <div
+              data-profile-menu
               className="lg:hidden fixed right-3 top-[calc(env(safe-area-inset-top)+5.5rem)] w-56 max-w-[calc(100vw-1.5rem)] bg-white rounded-xl p-1 z-[60] shadow-2xl border"
               style={{ position: "fixed", borderColor: "var(--brand-line)" }}
               onMouseDown={(e) => e.stopPropagation()}

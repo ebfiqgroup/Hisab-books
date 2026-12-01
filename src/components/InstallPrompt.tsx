@@ -9,6 +9,7 @@ export function InstallPrompt() {
   const { t } = useLanguage();
   const [hidden, setHidden] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [formFocus, setFormFocus] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -37,6 +38,29 @@ export function InstallPrompt() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const isFormField = (target: EventTarget | null) =>
+      target instanceof Element && Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
+    const onFocusIn = (event: FocusEvent) => {
+      if (!isFormField(event.target)) return;
+      if (timer) clearTimeout(timer);
+      setFormFocus(true);
+    };
+    const onFocusOut = () => {
+      if (timer) clearTimeout(timer);
+      // Keep the prompt hidden long enough for the adjacent Save/Send click.
+      timer = setTimeout(() => setFormFocus(false), 250);
+    };
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("focusout", onFocusOut);
+    return () => {
+      if (timer) clearTimeout(timer);
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
+    };
+  }, []);
+
   const install = async () => {
     await promptInstall();
     setHidden(true);
@@ -47,7 +71,7 @@ export function InstallPrompt() {
     setHidden(true);
   };
 
-  if (hidden) return null;
+  if (hidden || dialogOpen || formFocus) return null;
 
 
   return (
