@@ -1,6 +1,7 @@
-# Site bug audit
+# Mobile usability
 
-- [x] Check public pages and navigation on mobile, tablet, and desktop.
-- [x] Check authenticated pages and core workflows with a real session.
-- [x] Fix only reproduced bugs without changing existing features or design.
-- [x] Re-test each fix and review the final build/runtime status.
+- [x] Audit the current mobile header, filters, dialogs, and tap targets with a signed-in session.
+- [ ] Add thumb-friendly bottom navigation and simplify the mobile/tablet header.
+- [ ] Make dialogs, filters, forms, and install prompts easier to use on small screens.
+- [ ] Test core mobile navigation and transaction entry at phone and tablet widths.
+- [ ] Review the final build and runtime status.
