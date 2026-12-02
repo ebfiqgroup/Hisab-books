@@ -75,7 +75,7 @@ export function InstallPrompt() {
 
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:bottom-4 sm:max-w-sm z-40 bg-white rounded-xl shadow-2xl border border-slate-200 p-3 flex items-center gap-3">
+    <div className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] lg:bottom-4 left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 sm:max-w-sm z-40 bg-white rounded-xl shadow-2xl border border-slate-200 p-3 flex items-center gap-3">
       <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center">
         <Download className="w-5 h-5" />
       </div>
@@ -87,10 +87,10 @@ export function InstallPrompt() {
           {t("অফলাইনেও কাজ করবে", "Works offline too")}
         </div>
       </div>
-      <button onClick={install} className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold">
+      <button onClick={install} className="min-h-11 px-4 rounded-lg bg-indigo-600 text-white text-xs font-semibold">
         {t("ইনস্টল", "Install")}
       </button>
-      <button onClick={dismiss} className="p-1 text-slate-400 hover:text-slate-600">
+      <button onClick={dismiss} aria-label={t("বন্ধ করুন", "Close")} className="h-11 w-11 flex items-center justify-center text-slate-400 hover:text-slate-600">
         <X className="w-4 h-4" />
       </button>
     </div>

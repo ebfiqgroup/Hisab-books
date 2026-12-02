@@ -11,6 +11,7 @@ import { RealtimeStatusBadge } from "./RealtimeStatusBadge";
 import { useSocialLinks } from "@/hooks/useSocialLinks";
 import { Tooltip } from "./Tooltip";
 import { useDeferredPrompt, promptInstall } from "@/lib/pwa-install";
+import { MobileBottomNav } from "./MobileBottomNav";
 
 export function AppShell({ title, actions, children }: { title: ReactNode; actions?: ReactNode; children: ReactNode }) {
   const { user, signOut } = useAuth();
@@ -136,7 +137,7 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
   return (
     <div className="h-[100dvh] lg:h-screen flex overflow-hidden min-h-0 min-w-0" style={{ background: "var(--gradient-page)" }}>
       <Sidebar mobileOpen={navOpen} onClose={() => setNavOpen(false)} />
-      <main className="flex-1 px-2 sm:px-3 lg:px-6 pb-2 sm:pb-3 lg:pb-6 overflow-y-auto overflow-x-hidden h-full w-full min-w-0 min-h-0">
+      <main className="flex-1 px-2 sm:px-3 lg:px-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-6 overflow-y-auto overflow-x-hidden h-full w-full min-w-0 min-h-0">
         <div className="sticky top-0 z-30 flex flex-col gap-0 mb-3 lg:mb-4 -mx-2 sm:-mx-3 lg:-mx-6 px-2 sm:px-3 lg:px-6 pb-1 border-b lg:flex-row lg:items-center lg:justify-between lg:gap-2" style={{ backgroundColor: "color-mix(in oklab, var(--brand-ivory) 92%, transparent)", backdropFilter: "blur(8px)", borderColor: "var(--brand-line)" }} ref={ref}>
           {/* === TOP ROW (mobile) / single row (desktop) === */}
           <div className="flex items-center justify-between gap-1 lg:gap-3 min-w-0">
@@ -178,7 +179,7 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
               {/* Mobile top-right icons */}
               <div className="flex lg:hidden items-center gap-0.5">
               <Tooltip label={t("header.facebook")} side="bottom">
-                <a
+                <a data-mobile-optional
                   href={fbUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -411,6 +412,7 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
           {children}
         </div>
       </main>
+      <MobileBottomNav onMore={() => setNavOpen(true)} />
       {installHelpOpen && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center p-4"

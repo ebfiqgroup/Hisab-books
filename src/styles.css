@@ -601,3 +601,22 @@ a:hover > svg {
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+/* Mobile usability: thumb-sized controls, no iOS input zoom, calmer header */
+@media (max-width: 1023px) {
+  main button:not(.mobile-compact),
+  main a[role="button"],
+  [role="dialog"] button { min-height: 2.75rem; }
+  main input:not([type="checkbox"]):not([type="radio"]),
+  main select,
+  main textarea,
+  [role="dialog"] input:not([type="checkbox"]):not([type="radio"]),
+  [role="dialog"] select,
+  [role="dialog"] textarea { min-height: 2.75rem; font-size: 16px; }
+  main, [role="dialog"] { -webkit-tap-highlight-color: transparent; }
+  main button:not(:disabled):hover, main button:not(:disabled):hover > svg { transform: none; }
+  main button:active, main a:active { transform: scale(0.97); }
+}
+@media (max-width: 420px) {
+  [data-mobile-optional] { display: none !important; }
+}
