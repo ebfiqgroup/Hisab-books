@@ -75,15 +75,15 @@ export function InstallPrompt() {
 
 
   return (
-    <div className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] lg:bottom-4 left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 sm:max-w-sm z-40 bg-white rounded-xl shadow-2xl border border-slate-200 p-3 flex items-center gap-3">
-      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center">
+    <div className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] lg:bottom-4 left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 sm:max-w-sm z-40 bg-white rounded-xl shadow-2xl border border-slate-200 p-2 pl-3 flex items-center gap-2">
+      <div className="hidden sm:flex w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-white items-center justify-center">
         <Download className="w-5 h-5" />
       </div>
       <div className="flex-1 min-w-0">
-        <div className="text-sm font-semibold text-slate-800">
+        <div className="text-sm font-semibold text-slate-800 truncate">
           {t("অ্যাপ ইনস্টল করুন", "Install the app")}
         </div>
-        <div className="text-xs text-slate-500">
+        <div className="hidden sm:block text-xs text-slate-500">
           {t("অফলাইনেও কাজ করবে", "Works offline too")}
         </div>
       </div>

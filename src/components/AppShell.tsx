@@ -169,9 +169,9 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
             </div>
 
             {/* RIGHT (top row): actions + realtime on mobile; full right on desktop */}
-            <div className="flex items-center gap-1 md:gap-3 flex-wrap justify-end w-full lg:w-auto">
+            <div className="flex items-center gap-1 md:gap-3 justify-end shrink-0 lg:w-auto">
               {actions && (
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="hidden lg:flex items-center gap-2 flex-wrap">
                   {actions}
                 </div>
               )}
@@ -381,6 +381,11 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
             </div>
           </div>
         </div>
+        {actions && (
+          <div className="lg:hidden flex flex-wrap items-center gap-2 mb-2 min-w-0 [&>*]:min-w-0">
+            {actions}
+          </div>
+        )}
         {menuOpen && (
           <>
             <div className="lg:hidden fixed inset-0 z-[55]" onMouseDown={() => setMenuOpen(false)} onTouchStart={() => setMenuOpen(false)} aria-hidden="true" />
