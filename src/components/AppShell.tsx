@@ -140,9 +140,9 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
       <main className="flex-1 px-2 sm:px-3 lg:px-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-6 overflow-y-auto overflow-x-hidden h-full w-full min-w-0 min-h-0">
         <div className="sticky top-0 z-30 flex flex-col gap-0 mb-3 lg:mb-4 -mx-2 sm:-mx-3 lg:-mx-6 px-2 sm:px-3 lg:px-6 pb-1 border-b lg:flex-row lg:items-center lg:justify-between lg:gap-2" style={{ backgroundColor: "color-mix(in oklab, var(--brand-ivory) 92%, transparent)", backdropFilter: "blur(8px)", borderColor: "var(--brand-line)" }} ref={ref}>
           {/* === TOP ROW (mobile) / single row (desktop) === */}
-          <div className="flex items-center justify-between gap-1 lg:gap-3 min-w-0">
+          <div className="flex items-center justify-between gap-1 lg:gap-3 min-w-0 lg:w-full">
             {/* LEFT: logo+name on all sizes; then back/divider/title on desktop */}
-            <div className="flex items-center gap-2 md:gap-3 min-w-0 flex-1 lg:flex-none lg:w-auto">
+            <div className="flex items-center gap-2 md:gap-3 min-w-0 flex-1">
               <Link to="/app" className="flex lg:hidden items-center gap-2 hover:opacity-80 transition shrink-0">
                 <div className="h-7 w-7 rounded-lg flex items-center justify-center" style={{ background: "var(--gradient-brand)" }}>
                   <Wallet className="w-4 h-4 text-white" />
@@ -150,7 +150,7 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
                 <span className="text-base font-bold tracking-wide" style={{ fontFamily: "var(--font-display)", color: "var(--brand-ink)" }}>হিসাব বই</span>
               </Link>
               {/* Desktop left side: back + divider + title */}
-              <div className="hidden lg:flex items-center gap-2 md:gap-3 min-w-0">
+              <div className="hidden lg:flex items-center gap-2 md:gap-3 min-w-0 flex-1">
                 {showBack && (
                   <button
                     type="button"
@@ -171,7 +171,7 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
             {/* RIGHT (top row): actions + realtime on mobile; full right on desktop */}
             <div className="flex items-center gap-1 md:gap-3 justify-end shrink-0 lg:w-auto">
               {actions && (
-                <div className="hidden lg:flex items-center gap-2 flex-wrap">
+                <div className="hidden 2xl:flex items-center gap-2 flex-wrap">
                   {actions}
                 </div>
               )}
@@ -265,7 +265,7 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t("header.facebook")}
-                    className="p-2 bg-white rounded-lg border hover:shadow-sm transition w-9 h-9 flex items-center justify-center"
+                    className="p-2 bg-white rounded-lg border hover:shadow-sm transition w-9 h-9 hidden xl:flex items-center justify-center"
                     style={{ borderColor: "var(--brand-line)", color: "var(--brand-ink-soft)" }}
                   >
                     <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
@@ -275,7 +275,7 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
                   <Link
                     to="/support"
                     aria-label={t("nav.support")}
-                    className="p-2 bg-white rounded-lg border hover:shadow-sm transition"
+                    className="p-2 bg-white rounded-lg border hover:shadow-sm transition hidden xl:inline-flex"
                     style={{ borderColor: "var(--brand-line)" }}
                   >
                     <Headset className="w-4 h-4" style={{ color: "var(--brand-ink-soft)" }} />
@@ -299,7 +299,7 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
                     <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ background: "var(--gradient-brand)" }}>
                       {name.charAt(0).toUpperCase()}
                     </div>
-                    <span className="text-sm hidden sm:inline max-w-[120px] truncate">{name}</span>
+                    <span className="text-sm hidden xl:inline max-w-[120px] truncate">{name}</span>
                     <ChevronDown className="w-4 h-4" style={{ color: "var(--brand-ink-soft)" }} />
                   </button>
                   {menuOpen && (
@@ -382,7 +382,7 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
           </div>
         </div>
         {actions && (
-          <div className="lg:hidden flex flex-wrap items-center gap-2 mb-2 min-w-0 [&>*]:min-w-0">
+          <div className="2xl:hidden flex flex-wrap items-center gap-2 mb-2 lg:mt-4 min-w-0 [&>*]:min-w-0">
             {actions}
           </div>
         )}
