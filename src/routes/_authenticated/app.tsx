@@ -20,7 +20,17 @@ import { toast } from "sonner";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useCurrentUserId } from "@/hooks/useCurrentUserId";
 
-export const Route = createFileRoute("/_authenticated/app")({ component: Dashboard });
+export const Route = createFileRoute("/_authenticated/app")({
+  head: () => ({
+    meta: [
+      { title: "ড্যাশবোর্ড - হিসাব বই" },
+      { name: "description", content: "হিসাব বই — ড্যাশবোর্ড ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:title", content: "ড্যাশবোর্ড - হিসাব বই" },
+      { property: "og:description", content: "হিসাব বই — ড্যাশবোর্ড ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }), component: Dashboard });
 
 type Txn = { id: string; type: "income" | "expense"; category: string; amount: number; occurred_on: string; note: string | null };
 type Debt = { id: string; kind: "receivable" | "payable"; amount: number; settled: boolean };

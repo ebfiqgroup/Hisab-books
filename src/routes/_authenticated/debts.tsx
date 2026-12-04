@@ -11,7 +11,17 @@ import { useLanguage } from "@/hooks/useLanguage";
 import { useCurrentUserId } from "@/hooks/useCurrentUserId";
 import { DateRangeFilter, type DateView } from "@/components/DateRangeFilter";
 
-export const Route = createFileRoute("/_authenticated/debts")({ component: DebtsPage });
+export const Route = createFileRoute("/_authenticated/debts")({
+  head: () => ({
+    meta: [
+      { title: "দেনা ও পাওনা - হিসাব বই" },
+      { name: "description", content: "হিসাব বই — দেনা ও পাওনা ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:title", content: "দেনা ও পাওনা - হিসাব বই" },
+      { property: "og:description", content: "হিসাব বই — দেনা ও পাওনা ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }), component: DebtsPage });
 
 type Debt = { id: string; kind: "receivable" | "payable"; amount: number; person: string; note: string | null; due_date: string | null; settled: boolean; created_at: string };
 

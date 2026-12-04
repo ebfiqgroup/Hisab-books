@@ -13,7 +13,17 @@ import { useCurrentUserId } from "@/hooks/useCurrentUserId";
 import { DateRangeFilter, type DateView } from "@/components/DateRangeFilter";
 import { SearchableSelect } from "@/components/SearchableSelect";
 
-export const Route = createFileRoute("/_authenticated/budget")({ component: BudgetPage });
+export const Route = createFileRoute("/_authenticated/budget")({
+  head: () => ({
+    meta: [
+      { title: "বাজেট ও পরিকল্পনা - হিসাব বই" },
+      { name: "description", content: "হিসাব বই — বাজেট ও পরিকল্পনা ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:title", content: "বাজেট ও পরিকল্পনা - হিসাব বই" },
+      { property: "og:description", content: "হিসাব বই — বাজেট ও পরিকল্পনা ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }), component: BudgetPage });
 
 type Budget = {
   id: string;

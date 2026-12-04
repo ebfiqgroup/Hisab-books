@@ -10,7 +10,17 @@ import { toast } from "sonner";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useCurrentUserId } from "@/hooks/useCurrentUserId";
 
-export const Route = createFileRoute("/_authenticated/calendar")({ component: CalendarPage });
+export const Route = createFileRoute("/_authenticated/calendar")({
+  head: () => ({
+    meta: [
+      { title: "ক্যালেন্ডার - হিসাব বই" },
+      { name: "description", content: "হিসাব বই — ক্যালেন্ডার ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:title", content: "ক্যালেন্ডার - হিসাব বই" },
+      { property: "og:description", content: "হিসাব বই — ক্যালেন্ডার ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }), component: CalendarPage });
 
 type Txn = { id: string; type: "income" | "expense"; amount: number; occurred_on: string; category: string; note: string | null };
 

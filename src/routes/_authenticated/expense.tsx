@@ -14,7 +14,17 @@ import { toast } from "sonner";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useCurrentUserId } from "@/hooks/useCurrentUserId";
 
-export const Route = createFileRoute("/_authenticated/expense")({ component: ExpensePage });
+export const Route = createFileRoute("/_authenticated/expense")({
+  head: () => ({
+    meta: [
+      { title: "ব্যয় - হিসাব বই" },
+      { name: "description", content: "হিসাব বই — ব্যয় ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:title", content: "ব্যয় - হিসাব বই" },
+      { property: "og:description", content: "হিসাব বই — ব্যয় ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }), component: ExpensePage });
 
 type Txn = { id: string; type: "income" | "expense"; category: string; amount: number; occurred_on: string; note: string | null };
 

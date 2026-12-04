@@ -12,7 +12,17 @@ import { useCurrentUserId } from "@/hooks/useCurrentUserId";
 import { DateRangeFilter, type DateView } from "@/components/DateRangeFilter";
 import { SearchableSelect } from "@/components/SearchableSelect";
 
-export const Route = createFileRoute("/_authenticated/goals")({ component: GoalsPage });
+export const Route = createFileRoute("/_authenticated/goals")({
+  head: () => ({
+    meta: [
+      { title: "সঞ্চয় লক্ষ্য - হিসাব বই" },
+      { name: "description", content: "হিসাব বই — সঞ্চয় লক্ষ্য ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:title", content: "সঞ্চয় লক্ষ্য - হিসাব বই" },
+      { property: "og:description", content: "হিসাব বই — সঞ্চয় লক্ষ্য ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }), component: GoalsPage });
 
 type Goal = {
   id: string;

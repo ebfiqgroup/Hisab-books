@@ -15,6 +15,16 @@ import { UserDataManager } from "@/components/admin/UserDataManager";
 import { UserProfileEditor } from "@/components/admin/UserProfileEditor";
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  head: () => ({
+    meta: [
+      { title: "অ্যাডমিন - হিসাব বই" },
+      { name: "description", content: "হিসাব বই — অ্যাডমিন ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:title", content: "অ্যাডমিন - হিসাব বই" },
+      { property: "og:description", content: "হিসাব বই — অ্যাডমিন ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: AdminPage,
 });
 

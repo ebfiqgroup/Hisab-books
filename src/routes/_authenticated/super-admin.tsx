@@ -14,6 +14,16 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/super-admin")({
+  head: () => ({
+    meta: [
+      { title: "সুপার অ্যাডমিন - হিসাব বই" },
+      { name: "description", content: "হিসাব বই — সুপার অ্যাডমিন ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:title", content: "সুপার অ্যাডমিন - হিসাব বই" },
+      { property: "og:description", content: "হিসাব বই — সুপার অ্যাডমিন ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: SuperAdminPage,
 });
 

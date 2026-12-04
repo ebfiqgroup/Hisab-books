@@ -8,6 +8,16 @@ import { toast } from "sonner";
 import { useLanguage } from "@/hooks/useLanguage";
 
 export const Route = createFileRoute("/_authenticated/audit")({
+  head: () => ({
+    meta: [
+      { title: "অডিট লগ - হিসাব বই" },
+      { name: "description", content: "হিসাব বই — অডিট লগ ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:title", content: "অডিট লগ - হিসাব বই" },
+      { property: "og:description", content: "হিসাব বই — অডিট লগ ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: AuditPage,
 });
 

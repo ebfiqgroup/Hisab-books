@@ -164,17 +164,12 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
                   </button>
                 )}
                 <span className="h-7 w-1 rounded-full" style={{ background: "var(--gradient-brand)" }} />
-                <h1 className="text-lg md:text-2xl lg:text-3xl tracking-tight truncate flex-1 min-w-0" style={{ fontFamily: "var(--font-display)", color: "var(--brand-ink)" }}>{title}</h1>
+                <h1 className="text-lg lg:text-xl xl:text-3xl tracking-tight truncate flex-1 min-w-0" style={{ fontFamily: "var(--font-display)", color: "var(--brand-ink)" }}>{title}</h1>
               </div>
             </div>
 
             {/* RIGHT (top row): actions + realtime on mobile; full right on desktop */}
             <div className="flex items-center gap-1 md:gap-3 justify-end shrink-0 lg:w-auto">
-              {actions && (
-                <div className="hidden 2xl:flex items-center gap-2 flex-wrap">
-                  {actions}
-                </div>
-              )}
               <RealtimeStatusBadge status={rtStatus} />
               {/* Mobile top-right icons */}
               <div className="flex lg:hidden items-center gap-0.5">
@@ -382,7 +377,7 @@ export function AppShell({ title, actions, children }: { title: ReactNode; actio
           </div>
         </div>
         {actions && (
-          <div className="2xl:hidden flex flex-wrap items-center gap-2 mb-2 lg:mt-4 min-w-0 [&>*]:min-w-0">
+          <div className="flex flex-wrap items-center gap-2 mb-2 lg:mt-4 min-w-0 [&>*]:min-w-0">
             {actions}
           </div>
         )}

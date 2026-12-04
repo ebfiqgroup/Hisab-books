@@ -1,7 +1,7 @@
-# Mobile usability
+# Cross-device layout adjustment
 
-- [x] Audit the current mobile header, filters, dialogs, and tap targets with a signed-in session.
-- [x] Add thumb-friendly bottom navigation and simplify the mobile/tablet header.
-- [x] Make dialogs, filters, forms, and install prompts easier to use on small screens.
-- [x] Test core mobile navigation and transaction entry at phone and tablet widths.
-- [x] Review the final build and runtime status.
+- [x] Check public pages at phone, tablet, laptop, and desktop widths.
+- [x] Check signed-in finance pages at tablet and desktop widths, and the shared header at all four widths.
+- [x] Fix clipped header actions and laptop account-control crowding.
+- [x] Inspect admin layouts and shared dialogs without changing access permissions.
+- [x] Verify final header behavior and build status.

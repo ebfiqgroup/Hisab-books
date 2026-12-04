@@ -14,6 +14,16 @@ import { deleteTxnOffline } from "@/lib/offline-tx";
 import { DateRangeFilter, type DateView } from "@/components/DateRangeFilter";
 
 export const Route = createFileRoute("/_authenticated/transactions")({
+  head: () => ({
+    meta: [
+      { title: "লেনদেন - হিসাব বই" },
+      { name: "description", content: "হিসাব বই — লেনদেন ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:title", content: "লেনদেন - হিসাব বই" },
+      { property: "og:description", content: "হিসাব বই — লেনদেন ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: TransactionsPage,
 });
 

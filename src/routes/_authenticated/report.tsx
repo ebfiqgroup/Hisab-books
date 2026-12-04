@@ -16,6 +16,10 @@ export const Route = createFileRoute("/_authenticated/report")({
     meta: [
       { title: "রিপোর্ট - হিসাব বই" },
       { name: "description", content: "মাসিক আর্থিক রিপোর্ট ও বিশ্লেষণ" },
+      { property: "og:title", content: "রিপোর্ট - হিসাব বই" },
+      { property: "og:description", content: "মাসিক আর্থিক রিপোর্ট ও বিশ্লেষণ" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ReportPage,

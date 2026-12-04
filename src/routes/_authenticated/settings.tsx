@@ -14,7 +14,17 @@ import { getFinanceSymbol, setFinanceSymbol, fmtTk } from "@/lib/finance";
 import { loadSocialLinks, setSocialLinks } from "@/hooks/useSocialLinks";
 import { useAvatarUrl } from "@/lib/avatar-url";
 
-export const Route = createFileRoute("/_authenticated/settings")({ component: SettingsPage });
+export const Route = createFileRoute("/_authenticated/settings")({
+  head: () => ({
+    meta: [
+      { title: "সেটিংস - হিসাব বই" },
+      { name: "description", content: "হিসাব বই — সেটিংস ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:title", content: "সেটিংস - হিসাব বই" },
+      { property: "og:description", content: "হিসাব বই — সেটিংস ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }), component: SettingsPage });
 
 type Profile = { id: string; full_name: string | null; avatar_url: string | null; ref_code: string | null };
 

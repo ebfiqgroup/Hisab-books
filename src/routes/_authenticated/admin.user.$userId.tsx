@@ -5,6 +5,16 @@ import { ArrowLeft, Shield } from "lucide-react";
 import { UserDashboardView } from "@/components/admin/UserDashboardView";
 
 export const Route = createFileRoute("/_authenticated/admin/user/$userId")({
+  head: () => ({
+    meta: [
+      { title: "ইউজার ড্যাশবোর্ড - হিসাব বই" },
+      { name: "description", content: "হিসাব বই — ইউজার ড্যাশবোর্ড ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:title", content: "ইউজার ড্যাশবোর্ড - হিসাব বই" },
+      { property: "og:description", content: "হিসাব বই — ইউজার ড্যাশবোর্ড ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: AdminUserView,
 });
 

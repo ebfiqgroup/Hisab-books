@@ -13,7 +13,17 @@ import { useCurrentUserId } from "@/hooks/useCurrentUserId";
 import { useCustomCategories } from "@/hooks/useCustomCategories";
 import { DateRangeFilter, type DateView } from "@/components/DateRangeFilter";
 
-export const Route = createFileRoute("/_authenticated/income")({ component: IncomePage });
+export const Route = createFileRoute("/_authenticated/income")({
+  head: () => ({
+    meta: [
+      { title: "আয় - হিসাব বই" },
+      { name: "description", content: "হিসাব বই — আয় ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:title", content: "আয় - হিসাব বই" },
+      { property: "og:description", content: "হিসাব বই — আয় ও ব্যক্তিগত আর্থিক ব্যবস্থাপনা।" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }), component: IncomePage });
 
 type Txn = { id: string; type: "income" | "expense"; category: string; amount: number; occurred_on: string; note: string | null };
 
